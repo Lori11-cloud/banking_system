@@ -19,7 +19,7 @@ def main():
     bank = Bank()
     bank.load_data()
     running = True
-    while running:
+    while running: # Show the menu until the user chooses 0
         show_menu()
         choice = input("Choose: ")
         try:
@@ -44,7 +44,7 @@ def main():
                     else:
                         account.withdraw(amount)
                     print("Done.")
-                    if account.history[-1].is_large():
+                    if account.history[-1].is_large(): # The last transaction is the one just made
                         print("Warning: large transaction!")
             elif choice == "5":
                 account = bank.find_account(input("Account number: "))
@@ -68,4 +68,3 @@ def main():
 
 if __name__ == '__main__':
     main()                                                                                      
-    #

@@ -13,7 +13,7 @@ class Account:
 
     def deposit(self, amount):
         """Add money to balance. Raise ValueError if the amount is not """
-        if amount <= 0:
+        if amount <= 0: # Reject zero or negative amounts
             raise ValueError("Amount must be greater than zero.")
         self.balance += amount
         self.history.append(Transaction("deposit", amount))
@@ -22,10 +22,10 @@ class Account:
         """Take money from the balance. Raise ValueError if the amount is wrong."""
         if amount <= 0:
             raise ValueError("Amount must be greater than zero.")
-        if amount > self.balance:
+        if amount > self.balance: # Do not allow the balance to go below zero
             raise ValueError("Not enough money in the account.")
         self.balance -= amount
-        self.history.append(Transaction("withdraw", amount))
+        self.history.append(Transaction("withdraw", amount)) # Remember this withdrawal in the history
 
     def get_balance(self):
         """Return the current balance."""

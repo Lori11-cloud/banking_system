@@ -13,7 +13,7 @@ class Bank:
 
     def add_customer(self, name):
         """Create a customer with a new ID and add it to the bank."""
-        customer_id = str(len(self.customers) + 1)
+        customer_id = str(len(self.customers) + 1) # New ID is the number of customers plus one
         customer = Customer(customer_id, name)
         self.customers.append(customer)
         return customer
@@ -42,7 +42,7 @@ class Bank:
 
     def save_data(self):
         """Write customers, accounts and transactions to CSV files."""
-        os.makedirs(self.data_folder, exist_ok=True)
+        os.makedirs(self.data_folder, exist_ok=True) # Create the data folder if it does not exist
         with open(f"{self.data_folder}/customers.csv", "w") as file:
             for customer in self.customers:
                 file.write(f"{customer.customer_id},{customer.name}\n")
@@ -75,5 +75,5 @@ class Bank:
                     number, rest = line.strip().split(",", 1)
                     account = self.find_account(number)
                     account.history.append(Transaction.from_line(rest))
-        except FileNotFoundError:
+        except FileNotFoundError: # No files yet, so this is the first start
             print("No saved data yet. Starting fresh. ")
